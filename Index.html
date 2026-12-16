@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101426">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bindeshwari AI Calculator</title>
+<style>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("BINDESHWARI AI Ready"))
+      .catch(error => console.log(error));
+  });
+}
+</script>body {
+  margin: 0;
+  background: #101426;
+  color: white;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.calculator {
+  width: 310px;
+  background: #202943;
+  padding: 20px;
+  border-radius: 25px;
+}
+h2 { text-align: center; color: #65e6ff; }
+#display {
+  width: 100%;
+  box-sizing: border-box;
+  height: 70px;
+  background: #101426;
+  color: white;
+  font-size: 28px;
+  text-align: right;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+button {
+  height: 60px;
+  border: none;
+  border-radius: 12px;
+  font-size: 22px;
+  background: #344363;
+  color: white;
+}
+.operator { background: #087fba; }
+.equal { background: #00a878; }
+.clear { background: #d94b61; }
+</style>
+</head>
+<body>
+<div class="calculator">
+<h2>BINDESHWARI AI</h2>
+<input id="display" readonly value="0">
+<div class="buttons">
+<button class="clear" onclick="clearDisplay()">AC</button>
+<button onclick="backspace()">⌫</button>
+<button class="operator" onclick="add('%')">%</button>
+<button class="operator" onclick="add('/')">÷</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="operator" onclick="add('*')">×</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="operator" onclick="add('-')">−</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="operator" onclick="add('+')">+</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button class="equal" style="grid-column:span 2" onclick="calculate()">=</button>
+</div>
+</div>
+<script>
+const display = document.getElementById("display");
+
+function add(value) {
+  if (display.value === "0" && /[0-9]/.test(value)) {
+    display.value = value;
+  } else {
+    display.value += value;
+  }
+}
+function clearDisplay() {
+  display.value = "0";
+}
+function backspace() {
+  display.value = display.value.slice(0,-1) || "0";
+}
+function calculate() {
+  try {
+    const expression = display.value;
+    if (!/^[0-9+*/%.() -]+$/.test(expression)) {
+      throw new Error("Invalid");
+    }
+    const result = Function('"use strict";return (' + expression + ')')();
+    display.value = Number.isFinite(result) ? String(result) : "Error";
+  } catch {
+    display.value = "Error";
+  }
+}
+</script>
+</body>
+</html>
