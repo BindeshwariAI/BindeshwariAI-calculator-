@@ -252,5 +252,20 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
+ 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/BindeshwariAI-calculator-/sw.js"
+    ).then(() => {
+      console.log("BindeshwariAI Offline Ready!");
+    }).catch((error) => {
+      console.error("Service Worker Error:", error);
+    });
+  });
+}
+</script>
+ 
 </body>
 </html>
